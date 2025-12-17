@@ -249,31 +249,102 @@ document.querySelectorAll('.read-more-text').forEach(button => {
   button.addEventListener('click', toggleReadMore);
 });
   // كود عرض المدونات
-  const slider = document.getElementById('slider');
-  const blogs = document.querySelectorAll('.blogs');
-  const totalBlogs = blogs.length;
-  const blogsToShow = 3; // عدد المدونات التي نريد عرضها في كل مرة
-  let currentBlogIndex = 0;
+// كود عرض المدونات
+const blogs = document.querySelectorAll('.blogs');
+const totalBlogs = blogs.length;
+const blogsToShow = 3; // عدد المدونات التي نريد عرضها في كل مرة
+let currentBlogIndex = 0;
+let interval;
 
-  function showBlogs() {
-      // إخفاء جميع البطاقات
-      blogs.forEach(blog => blog.style.display = 'none');
+// دالة لعرض المدونات
+function showBlogs() {
+    // إخفاء جميع البطاقات
+    blogs.forEach(blog => blog.style.display = 'none');
 
-      // عرض الثلاث بطاقات الحالية
-      for (let i = currentBlogIndex; i < currentBlogIndex + blogsToShow; i++) {
-          if (i < totalBlogs) {
-              blogs[i].style.display = 'block'; // عرض البطاقة
-          }
-      }
+    // عرض الثلاث بطاقات الحالية
+    for (let i = currentBlogIndex; i < currentBlogIndex + blogsToShow; i++) {
+        if (i < totalBlogs) {
+            blogs[i].style.display = 'block'; // عرض البطاقة
+        }
+    }
 
-      currentBlogIndex = (currentBlogIndex + blogsToShow) % totalBlogs; // تحديث الفهرس
-  }
+    currentBlogIndex = (currentBlogIndex + blogsToShow) % totalBlogs; // تحديث الفهرس
+}
 
-  // عرض المدونات عند التحميل
-  showBlogs();
+// دالة لإيقاف العرض التلقائي
+function stopAutoShow() {
+    clearInterval(interval);
+}
 
-  // عرض المدونات كل 5 ثواني
-  setInterval(showBlogs, 5000);
+// دالة لإعادة بدء العرض التلقائي
+function startAutoShow() {
+    interval = setInterval(showBlogs, 5000);
+}
+
+// عرض المدونات عند التحميل
+showBlogs();
+startAutoShow();
+
+// إضافة مستمع للأحداث لتوقف العرض عند التفاعل مع المدونات
+blogs.forEach(blog => {
+    blog.addEventListener('mouseover', stopAutoShow);
+    blog.addEventListener('mouseout', startAutoShow);
+});
+const swiper = new Swiper('.swiper', {
+  direction: 'horizontal',
+  loop: true,
+
+  // Autoplay settings
+  autoplay: {
+      delay: 3000, // زمن الانتقال بين الشرائح بالميلي ثانية
+      disableOnInteraction: false, // لا يتوقف عند التفاعل
+  },
+
+  // Navigation arrows
+  navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+  },
+
+  // Breakpoints
+  breakpoints: {
+      320: {
+          slidesPerView: 1,
+          spaceBetween: 20,
+      },
+      640: {
+          slidesPerView: 2,
+          spaceBetween: 20,
+      },
+      768: {
+          slidesPerView: 3,
+          spaceBetween: 40,
+      },
+  },
+});
+const swiperFag = new Swiper('.swiper-container', {
+  slidesPerView: 1, // عدد الشرائح المعروضة
+  spaceBetween: 370, // المسافة بين الشرائح
+  autoplay: {
+      delay: 5000, // وقت الانتقال إلى الشريحة التالية (بالمللي ثانية)
+      disableOnInteraction: false, // استمرار التشغيل حتى بعد التفاعل
+  },
+  navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+  },
+  loop: true, // التكرار في السلايدر
+});
+
+// تفعيل عرض المحتوى عند النقر
+document.querySelectorAll('.faq-toggle').forEach(toggle => {
+  toggle.addEventListener('click', function() {
+      const parent = this.parentElement;
+      parent.classList.toggle('active');
+  });
+});
+
+
 
 
 })();

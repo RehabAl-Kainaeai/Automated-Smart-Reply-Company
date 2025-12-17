@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body, html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+    }
+
+    .hero {
+        position: relative;
+        height: 100vh; /* ارتفاع القسم */
+        overflow: hidden; /* لضمان عدم ظهور السكروال */
+    }
+
+    .hero-video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* لجعل الفيديو يغطي كامل العنصر */
+        position: absolute; /* جعل الفيديو في الخلفية */
+        top: 0;
+        left: 0;
+        z-index: 1; /* يجب أن يكون في أدنى مستوى */
+    }
+
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5); /* خلفية خفيفة */
+        z-index: 2; /* فوق الفيديو */
+    }
+
+    .hero-content {
+        position: absolute; /* تغيير إلى absolute */
+        top: 50%; /* نقل النص إلى المنتصف عمودياً */
+        left: 50%; /* نقل النص إلى المنتصف أفقياً */
+        transform: translate(-50%, -50%); /* تعديل موضع النص ليكون في منتصف الصفحة */
+        z-index: 3; /* فوق الoverlay */
+        color: white; /* لون النص */
+        text-align: center; /* محاذاة النص للوسط */
+        padding: 2%; /* استخدام نسبة مئوية للpadding */
+        max-width: 80%; /* تحديد عرض النص بشكل مرن */
+        /* يمكنك إضافة حدود لرؤية المحتوى بشكل أفضل أثناء الاختبار */
+        /* border: 2px solid red; */
+    }
+
+    h1 {
+        font-size: 3vw; /* حجم خط متغير بناءً على عرض العرض */
+    }
+
+    p {
+        font-size: 2vw; /* حجم خط متغير بناءً على عرض العرض */
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <video autoplay muted loop class="hero-video">
+        <source src="assets/video/hero.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>مرحباً بك في شركة الرد الذكي التلقائي – نحو تواصل أذكى وأسرع!</h1>
+      <p>في عالم الأعمال الرقمي، السرعة والكفاءة هما مفتاح النجاح. نحن في *الرد الذكي التلقائي* نقدم لك حلولاً 
+        ذكية ومتطورة في الردود الآلية، التسويق الرقمي، إدارة وسائل التواصل الاجتماعي، تصميم وتطوير المواقع 
+        الإلكترونية، وتصميم الهوية البصرية، لمساعدتك على التواصل الفعّال مع عملائك وتعزيز علامتك التجارية.</p>
+      <p>انضم إلينا اليوم واجعل تواصلك أكثر ذكاءً وكفاءً!</p>
+    </div>
+  </section>
+</body>
+</html>

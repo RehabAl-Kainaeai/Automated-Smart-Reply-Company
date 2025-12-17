@@ -133,10 +133,10 @@ h6 {
 --------------------------------------------------------------*/
 .header {
   color: var(--default-color);
-  background-color: var(--background-color);
+  background-color: var(--background-color) !important;
   padding: 20px 0;
   transition: all 0.5s;
-  z-index: 997;
+  z-index: 3000;
 }
 
 .header .logo {
@@ -146,6 +146,7 @@ h6 {
 .header .logo img {
   max-height: 86px;
   margin-right: 8px;
+  
 }
 
 .header .logo h1 {
@@ -157,7 +158,8 @@ h6 {
 
 @media (max-width: 480px) {
   .header .logo img {
-    max-height: 24px;
+    max-height: 54px;
+    margin-left: 10px;
   }
 
   .header .logo h1 {
@@ -502,6 +504,7 @@ h6 {
   color: var(--default-color);
   background-color: var(--background-color);
   font-size: 14px;
+  margin-top: 100px;
   padding-bottom: 50px;
   position: relative;
 }
@@ -873,37 +876,43 @@ section,
 # Hero Section
 --------------------------------------------------------------*/
 .hero {
-  width: 100%;
-  min-height: 70vh;
   position: relative;
-  padding: 180px 0 40px 0;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
+  height: 100vh; /* ارتفاع القسم */
+  overflow: hidden; /* لضمان عدم ظهور السكروال */
 }
 
-.hero .hero-bg img {
-  position: absolute;
-  inset: 0;
-  display: block;
+.hero-video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  z-index: 1;
-  
+  object-fit: cover; /* لجعل الفيديو يغطي كامل العنصر */
+  position: absolute; /* جعل الفيديو في الخلفية */
+  top: 0;
+  left: 0;
+  z-index: 1; /* يجب أن يكون في أدنى مستوى */
 }
 
-.hero .hero-bg::before {
-  content: "";
-  background: color-mix(in srgb, var(--background-color), transparent 15%);
+.overlay {
   position: absolute;
-  inset: 0;
-  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #cccccc56; /* خلفية خفيفة */
+  z-index: 2; /* فوق الفيديو */
 }
 
-.hero .container {
-  position: relative;
-  z-index: 3;
+.hero-content {
+  position: absolute; /* تغيير إلى absolute */
+  top: 50%; /* نقل النص إلى المنتصف عمودياً */
+  left: 50%; /* نقل النص إلى المنتصف أفقياً */
+  transform: translate(-50%, -50%); /* تعديل موضع النص ليكون في منتصف الصفحة */
+  z-index: 3; /* فوق الoverlay */
+  color: rgb(33, 32, 32) !important; /* لون النص */
+  text-align: center; /* محاذاة النص للوسط */
+  padding: 2%; /* استخدام نسبة مئوية للpadding */
+  max-width: 80%; /* تحديد عرض النص بشكل مرن */
+  /* يمكنك إضافة حدود لرؤية المحتوى بشكل أفضل أثناء الاختبار */
+  /* border: 2px solid red; */
 }
 
 .hero h1 {
@@ -911,26 +920,19 @@ section,
   font-size: 48px;
   font-weight: 700;
   line-height: 56px;
-}
-
-.hero h1 span {
   color: var(--accent-color);
+  
 }
 
 .hero p {
-  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  /* color: color-mix(in srgb, var(--default-color), transparent 30%); */
   margin: 5px 0 30px 0;
-  font-size: 20px;
-  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 600;
 }
 
-@media (min-width: 768px) {
-  .hero .hero-img {
-    max-width: 600px;
-  }
-}
-
-.hero .btn-get-started {
+/* .hero .btn-get-started {
   color: var(--contrast-color);
   background: var(--accent-color);
   font-family: var(--heading-font);
@@ -938,16 +940,42 @@ section,
   font-size: 15px;
   letter-spacing: 1px;
   display: inline-block;
-  padding: 10px 28px;
+  padding: 10px 28px 12px 28px;
   border-radius: 50px;
   transition: 0.5s;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
 }
 
 .hero .btn-get-started:hover {
   color: var(--contrast-color);
   background: color-mix(in srgb, var(--accent-color), transparent 15%);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+}
+
+.hero .btn-watch-video {
+  font-size: 16px;
+  transition: 0.5s;
+  margin-left: 25px;
+  color: var(--default-color);
+  font-weight: 600;
+}
+
+.hero .btn-watch-video i {
+  color: var(--contrast-color);
+  font-size: 32px;
+  transition: 0.3s;
+  line-height: 0;
+  margin-right: 8px;
+}
+
+.hero .btn-watch-video:hover {
+  color: var(--accent-color);
+}
+
+.hero .btn-watch-video:hover i {
+  color: color-mix(in srgb, var(--accent-color), transparent 15%);
+} */
+
+.hero .animated {
+  animation: up-down 2s ease-in-out infinite alternate-reverse both;
 }
 
 @media (max-width: 640px) {
@@ -962,9 +990,16 @@ section,
     margin-bottom: 30px;
   }
 
-  .hero .btn-get-started
- {
-    font-size: 13px;
+
+}
+
+@keyframes up-down {
+  0% {
+    transform: translateY(10px);
+  }
+
+  100% {
+    transform: translateY(-10px);
   }
 }
 
@@ -1038,7 +1073,7 @@ section,
   margin-bottom: 15px;
   color: color-mix(in srgb, var(--default-color), transparent 40%);
 }
-.about .content .our-vision {
+/* .about .content .our-vision {
   text-transform: uppercase;
   margin-bottom: 15px;
   color: color-mix(in srgb, var(--default-color), transparent 40%);
@@ -1053,7 +1088,7 @@ section,
   text-transform: uppercase;
   margin-bottom: 15px;
   color: color-mix(in srgb, var(--default-color), transparent 40%);
-}
+} */
 
 
 .about .content h3 {
@@ -1080,7 +1115,7 @@ section,
   margin-bottom: 0;
 }
 
-.about .content .read-more {
+.about .content .more-btn {
   background: var(--accent-color);
   color: var(--contrast-color);
   font-family: var(--heading-font);
@@ -1095,21 +1130,22 @@ section,
   justify-content: center;
 }
 
-.about .content .read-more i {
+.about .content .more-btn i {
   font-size: 18px;
   margin-left: 5px;
   line-height: 0;
   transition: 0.3s;
 }
 
-.about .content .read-more:hover {
+.about .content .more-btn:hover {
   background: color-mix(in srgb, var(--accent-color), transparent 20%);
   padding-right: 19px;
 }
 
-.about .content .read-more:hover i {
+.about .content .more-btn:hover i {
   margin-left: 10px;
 }
+
 
 .about .about-images img {
   border-radius: 10px;
@@ -1273,50 +1309,177 @@ section,
 /*--------------------------------------------------------------
 # Services Section
 --------------------------------------------------------------*/
-.services .service-item {
-  background-color: var(--surface-color);
-  border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
-  height: 100%;
-  padding: 30px;
-  transition: 0.3s;
-  border-radius: 10px;
-  display: flex;
-  
+.services{
+  background-color: #f8f9fa;
+
 }
 
-.services .service-item .icon {
-  font-size: 32px;
-  border-radius: 10px;
+.services .steps-item {
+  background: var(--surface-color);
+  border-radius: 20px;
+  height: 100%;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 5px 20px color-mix(in srgb, var(--default-color), transparent 92%);
+}
+
+.services .steps-item .steps-image {
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+}
+
+.services .steps-item:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px color-mix(in srgb, var(--accent-color), transparent 85%);
+}
+
+.services .steps-item:hover .steps-number {
+  background: var(--accent-color);
+  color: var(--contrast-color);
+}
+
+.services .steps-item:hover .steps-image img {
+  transform: scale(1.1);
+}
+
+.services .steps-image {
   position: relative;
-  margin-right: 25px;
+  height: 280px;
+}
+
+.services .steps-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.services .steps-content {
+  position: relative;
+  padding: 40px 30px 30px;
+}
+
+.services .steps-content .steps-number {
+  position: absolute;
+  left: 30px;
+  top: -30px;
+  width: 60px;
+  height: 60px;
+  background: var(--accent-color);
+  color: var(--contrast-color);
+  border-radius: 50%;
+  font-family: var(--heading-font);
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease-in-out;
+}
+
+.services .steps-content h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.services .steps-content p {
+  font-size: 15px;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  margin-bottom: 25px;
+}
+
+.services .steps-features .feature-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.services .steps-features .feature-item:last-child {
+  margin-bottom: 0;
+}
+
+.services .steps-features .feature-item i {
+  color: var(--accent-color);
+  font-size: 18px;
+  margin-right: 10px;
+}
+
+.services .steps-features .feature-item span {
+  font-size: 14px;
+  color: color-mix(in srgb, var(--default-color), transparent 15%);
+}
+
+@media (max-width: 1199px) {
+  .services .steps-image {
+    height: 240px;
+  }
+
+  .services .steps-content {
+    padding: 35px 25px 25px;
+  }
+
+  .services .steps-content h3 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 991px) {
+  .services .steps-item {
+    margin-bottom: 30px;
+  }
+
+  .services .steps-image {
+    height: 220px;
+  }
+
+  .services .steps-content {
+    padding: 30px 20px 20px;
+  }
+
+  .services .steps-content .steps-number {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    left: 25px;
+    top: -25px;
+  }
+
+  .services .steps-content h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  .services .steps-content p {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+}
+
+
+
+.services .steps-content .more-btn {
+  background: var(--accent-color);
+  color: var(--contrast-color);
+  font-family: var(--heading-font);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 1px;
+  padding: 12px 24px;
+  border-radius: 5px;
+  transition: 0.3s;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 72px;
-  height: 72px;
-  flex-shrink: 0;
+  margin-top: 10px;
 }
 
-.services .service-item h3 {
-  color: color-mix(in srgb, var(--heading-color), transparent 25%);
-  font-weight: 700;
-  font-size: 22px;
-  transition: 0.3s;
-}
 
-.services .service-item p {
-  margin-bottom: 0;
-  color: color-mix(in srgb, var(--default-color), transparent 40%);
-  transition: 0.3s;
-}
 
-.services .service-item li{
-  display: flex;
-  align-items: flex-start; /* محاذاة العناصر في الأعلى */
-  margin: 1em; /* ترك مسافة بين الأيقونة والنص */
-
-}
-.services .service-item .read-more {
+.services .steps-content.more-btn:hover {
+  background: color-mix(in srgb, var(--accent-color), transparent 20%);
+  padding-right: 19px;
+} 
+.services .steps-content .more-btn {
   display: inline-flex;
   align-items: center;
   margin-top: 10px;
@@ -1326,59 +1489,7 @@ section,
 
 .services .service-item .read-more i {
   margin-left: 10px;
-}
-.services .service-item i{
-  padding: 0.5em;
-
-}
-.services .service-item.item-cyan .icon {
-  color: #0dcaf0;
-  border: 1px solid #0dcaf0;
-  background: rgba(13, 202, 240, 0.1);
-}
-
-.services .service-item.item-orange .icon {
-  color: #fd7e14;
-  border: 1px solid #fd7e14;
-  background: rgba(253, 126, 20, 0.1);
-}
-
-.services .service-item.item-teal .icon {
-  color: #20c997;
-  border: 1px solid #20c997;
-  background: rgba(32, 201, 151, 0.1);
-}
-
-.services .service-item.item-red .icon {
-  color: #df1529;
-  border: 1px solid #df1529;
-  background: rgba(223, 21, 4, 0.1);
-}
-
-.services .service-item.item-indigo .icon {
-  color: #6610f2;
-  border: 1px solid #6610f2;
-  background: rgba(102, 16, 242, 0.1);
-}
-
-.services .service-item.item-pink .icon {
-  color: #f3268c;
-  border: 1px solid #f3268c;
-  background: rgba(243, 38, 140, 0.1);
-}
-
-.services .service-item:hover {
-  box-shadow: 0px 2px 25px rgba(0, 0, 0, 0.1);
-}
-
-.services .service-item:hover h3 {
-  color: var(--heading-color);
-}
-
-.services .service-item:hover p {
-  color: color-mix(in srgb, var(--default-color), transparent 10%);
-}
-
+} 
 /*--------------------------------------------------------------
 # More Features Section
 --------------------------------------------------------------*/
@@ -1472,7 +1583,7 @@ section,
 .blog-description {
   padding: 20px;
 }
-.blog-description a {
+.blog-description  a {
   text-decoration: none; 
   color: var(--accent-color);
   font-size: 20px; 
@@ -1496,20 +1607,147 @@ section,
   color: var(--accent-color);
   font-weight: bold;
   font-size: 20px;
-
+  margin-bottom: 10px;
 }
+.blog-description .more-btn {
+  background: var(--accent-color);
+  color: var(--contrast-color);
+  font-family: var(--heading-font);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 1px;
+  padding: 12px 24px;
+  border-radius: 10px;
+  transition: 0.3s;
+  /* display: inline-flex; */
+  align-items: center;
+  justify-content: center;
+}
+
+/* .blog-description .more-btn i {
+  font-size: 18px;
+  margin-left: 5px;
+  line-height: 0;
+  transition: 0.3s;
+} */
+
+.blog-description .more-btn:hover {
+  background: color-mix(in srgb, var(--accent-color), transparent 20%);
+  padding-right: 19px;
+}
+/*--------------------------------------------------------------
+# Recent Blog Postst Section
+--------------------------------------------------------------*/
+.recent-blog-postst .post-item {
+  background: var(--surface-color);
+  box-shadow: 0px 2px 20px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+
+.recent-blog-postst .post-item .post-img img {
+  transition: 0.5s;
+}
+
+.recent-blog-postst .post-item .post-date {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background-color: var(--accent-color);
+  color: var(--contrast-color);
+  text-transform: uppercase;
+  font-size: 13px;
+  padding: 6px 12px;
+  font-weight: 500;
+}
+
+.recent-blog-postst .post-item .post-content {
+  padding: 30px;
+}
+
+.recent-blog-postst .post-item .post-title {
+  color: var(--heading-color);
+  font-size: 20px;
+  font-weight: 700;
+  transition: 0.3s;
+  margin-bottom: 15px;
+}
+
+.recent-blog-postst .post-item .meta i {
+  font-size: 16px;
+  color: var(--accent-color);
+}
+
+.recent-blog-postst .post-item .meta span {
+  font-size: 15px;
+  color: color-mix(in srgb, var(--default-color), transparent 50%);
+}
+
+.recent-blog-postst .post-item hr {
+  color: color-mix(in srgb, var(--default-color), transparent 80%);
+  margin: 20px 0;
+}
+
+.recent-blog-postst .post-item .readmore {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  line-height: 1;
+  transition: 0.3s;
+  color: color-mix(in srgb, var(--default-color), transparent 40%);
+}
+
+.recent-blog-postst .post-item .readmore i {
+  line-height: 0;
+  margin-left: 6px;
+  font-size: 16px;
+}
+
+.recent-blog-postst .post-item:hover .post-title,
+.recent-blog-postst .post-item:hover .readmore {
+  color: var(--accent-color);
+}
+
+.recent-blog-postst .post-item:hover .post-img img {
+  transform: scale(1.1);
+}
+
 /*--------------------------------------------------------------
 # Pricing Section
 --------------------------------------------------------------*/
+
 .pricing .pricing-item {
-  background-image: url("../img/Pricing2.png"); /* استبدل بالمسار الصحيح للصورة */
-  background-size: cover; /* لجعل الصورة تغطي القسم بالكامل */
-  background-position: center; /* لتوسيط الصورة */
-  background-repeat: no-repeat; /* لمنع تكرار الصورة */
-  padding: 60px 0; /* إضافة بعض الحشوة حول القسم */
-  color: white; /* تغيير لون النص إذا لزم الأمر */  padding: 40px 40px;
+  background-color: color-mix(in srgb, var(--accent-color), transparent 96%);
+  padding: 40px 40px;
   height: 100%;
   border-radius: 15px;
+}
+
+.pricing h3 {
+  font-weight: 600;
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.pricing h4 {
+  color: var(--accent-color);
+  font-size: 48px;
+  font-weight: 700;
+  font-family: var(--heading-font);
+  margin-bottom: 0;
+}
+
+.pricing h4 sup {
+  font-size: 28px;
+}
+
+.pricing h4 span {
+  color: color-mix(in srgb, var(--default-color), transparent 50%);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.pricing .description {
+  font-size: 14px;
 }
 
 .pricing .cta-btn {
@@ -1528,6 +1766,65 @@ section,
 }
 
 .pricing .cta-btn:hover {
+  background: var(--accent-color);
+  color: var(--contrast-color);
+  border-color: var(--accent-color);
+}
+
+.pricing ul {
+  padding: 0;
+  list-style: none;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  text-align: left;
+  line-height: 20px;
+}
+
+.pricing ul li {
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+}
+
+.pricing ul li:last-child {
+  padding-bottom: 0;
+}
+
+.pricing ul i {
+  color: #059652;
+  font-size: 24px;
+  padding-right: 3px;
+}
+
+.pricing ul .na {
+  color: color-mix(in srgb, var(--default-color), transparent 60%);
+}
+
+.pricing ul .na i {
+  color: color-mix(in srgb, var(--default-color), transparent 60%);
+}
+
+.pricing ul .na span {
+  text-decoration: line-through;
+}
+
+.pricing .featured {
+  position: relative;
+}
+
+.pricing .featured .popular {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background-color: var(--accent-color);
+  color: var(--contrast-color);
+  padding: 4px 15px 6px 15px;
+  margin: 0;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.pricing .featured .cta-btn {
   background: var(--accent-color);
   color: var(--contrast-color);
   border-color: var(--accent-color);
@@ -1553,7 +1850,93 @@ section,
     margin: 0 auto 30px auto;
   }
 }
+/*--------------------------------------------------------------
+# Faq Section
+--------------------------------------------------------------*/
+.faq .section-title {
+  padding-bottom: 20px;
+}
 
+.faq .faq-container .faq-item {
+  position: relative;
+  padding: 20px;
+  margin-bottom: 15px;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.faq .faq-container .faq-item:last-child {
+  margin-bottom: 0;
+}
+
+.faq .faq-container .faq-item h3 {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  margin: 0 30px 0 0;
+  transition: 0.3s;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.faq .faq-container .faq-item h3 .num {
+  color: var(--accent-color);
+  padding-right: 5px;
+}
+
+.faq .faq-container .faq-item h3:hover {
+  color: var(--accent-color);
+}
+
+.faq .faq-container .faq-item .faq-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: 0.3s ease-in-out;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.faq .faq-container .faq-item .faq-content p {
+  margin-bottom: 0;
+  overflow: hidden;
+}
+
+.faq .faq-container .faq-item .faq-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 16px;
+  line-height: 0;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.faq .faq-container .faq-item .faq-toggle:hover {
+  color: var(--accent-color);
+}
+
+.faq .faq-container .faq-active {
+  background-color: color-mix(in srgb, var(--accent-color), transparent 97%);
+  border-color: color-mix(in srgb, var(--accent-color), transparent 80%);
+}
+
+.faq .faq-container .faq-active h3 {
+  color: var(--accent-color);
+}
+
+.faq .faq-container .faq-active .faq-content {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  padding-top: 10px;
+}
+
+.faq .faq-container .faq-active .faq-toggle {
+  transform: rotate(90deg);
+  color: var(--accent-color);
+}
 /*--------------------------------------------------------------
 # Testimonials Section
 --------------------------------------------------------------*/
@@ -1740,6 +2123,757 @@ section,
 /*--------------------------------------------------------------
 # Starter Section Section
 --------------------------------------------------------------*/
-/* .starter-section {
-  Add your styles here
-} */
+
+
+
+/*--------------------------------------------------------------
+# about page style
+--------------------------------------------------------------*/
+.suptitle{
+  text-align: center;
+  margin: 2rem ;
+  color: var(--accent-color);
+  /* background-color: green; */
+}
+.later{
+  background-color: #f8fbfc;
+}
+.features-about{
+  background-color: #f8fbfc;
+  padding-bottom: 100px;
+
+
+}
+.visually-hidden {
+background-color: red;
+}
+
+.card {
+  transition: background-color 0.3s, transform 0.3s;
+
+}
+
+.card:hover {
+  background-color:#7fb0c0 ;
+  transform: scale(1.05);
+}
+
+.icon .icon-about {
+  font-size: 20px;
+  padding-left: 10px;
+  margin-right: 10px;
+  color: var(--accent-color);
+}
+
+.values-list {
+  list-style-type: none;
+  padding: 0;
+  text-align: center; /* محاذاة النقاط في المنتصف */
+}
+
+.values-list li {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* محاذاة العناصر في المنتصف */
+  margin: 10px 0;
+  font-size: 18px;
+}
+.img-row{
+  background-color: #f8fbfc;
+
+
+}
+.image-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 300px; /* تحديد ارتفاع الصندوق */
+  border: 1px  var(--accent-color);
+  border-radius: 8px;
+  margin: 2rem auto; /* محاذاة الصندوق في الوسط */
+  width: 80%; /* عرض الصندوق */
+
+}
+
+
+.image-box img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain; /* الحفاظ على نسبة العرض إلى الارتفاع */
+}
+
+/*--------------------------------------------------------------
+# services page style
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# our-accounting page Section
+--------------------------------------------------------------*/
+
+.our-accounting .more-btn {
+  background: var(--accent-color);
+  color: var(--contrast-color) !important;
+  font-family: var(--heading-font);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 1px;
+  padding: 12px 24px;
+  border-radius: 5px;
+  transition: 0.3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.our-accounting  .more-btn i {
+  font-size: 18px;
+  margin-left: 5px;
+  line-height: 0;
+  transition: 0.3s;
+}
+
+.our-accounting  .more-btn:hover {
+  background: color-mix(in srgb, var(--accent-color), transparent 20%);
+  padding-right: 19px;
+}
+
+.our-accounting  .more-btn:hover i {
+  margin-left: 10px;
+}
+
+
+
+
+
+
+/*--------------------------------------------------------------
+# wakeed  page Section
+--------------------------------------------------------------*/
+
+  
+  .custom-section-wakeed {
+    padding: 40px 0;
+}
+
+
+.custom-section-wakeed .icon-wakeed-services {
+  margin: 0 10px 10px 10px;
+  color:white !important; /* لون الأخضر لعلامة الصح */
+  background-color: #003366;
+  border-radius: 100% !important;
+ 
+  font-size: 1rem !important;
+  width: 20px;
+  height: auto;
+  text-align: center;
+}
+ .suptitle-wakeed {
+  margin-right: 50px !important;
+  color: var(--accent-color) !important;
+}
+ .custom-section-wakeed .buttons {
+  display: flex;
+  flex-wrap: wrap; /* تمكين الأزرار من الانتقال إلى صفوف جديدة */
+    margin-top: 20px;
+    align-items: flex-start;
+    margin-right: 0px !important;
+    color: #ffffffff !important;
+    margin-right: 20px !important;
+
+    
+
+}
+
+/*  */
+
+
+/*  */
+
+
+.buttons-wakeed {
+  transition: background-color 0.3s, transform 0.3s; /* تأثير الانتقال */
+  flex: 1; /* تمكين الأزرار من استخدام المساحة المتاحة بالتساوي */
+  margin: 5px; /* إضافة مسافة بين الأزرار */
+  font-weight: bold;
+  font-size: 18px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* إضافة ظل */
+
+}
+.buttons-wakeed .icon {
+  transition: background-color 0.3s, transform 0.3s; /* تأثير الانتقال */
+  flex: 1; /* تمكين الأزرار من استخدام المساحة المتاحة بالتساوي */
+  margin: 5px; /* إضافة مسافة بين الأزرار */
+  font-weight: bold !important;
+  font-size: 22px !important;
+}
+ .buttons-wakeed:hover  {
+  background-color: var(--accent-color) ; /* لون الخلفية عند التمرير */
+  color: white; /* تغيير لون النص */
+  transform: scale(1.05); /* تكبير الزر قليلاً */
+}
+
+@media (max-width: 768px) {
+  .buttons-wakeed {
+      flex-basis: 100%; /* لكل زر عرض 100% على الشاشات الصغيرة */
+      margin: 10px;
+      
+  }
+}
+.buttons-wakeed:hover :first-child,
+.buttons-wakeed:hover :last-child {
+  color: white !important;
+  font-weight: bold;
+}
+.custom-section-wakeed .buttons {
+  
+    margin-right:40px;
+    /* background-color: white; */
+    /* color:  #d1efed; */
+
+}
+/* إلغاء النقاط قبل النقاط */
+ .custom-section-wakeed ul {
+    list-style-type: none; /* إلغاء النقاط الافتراضية */
+    padding-left: 0; /* إزالة الهوامش الجانبية */
+    
+}
+.custom-section-wakeed i {
+  margin-left: 3px;
+  color: var(--accent-color) !important;
+  font-size: 1rem; /* قم بزيادة الحجم هنا */
+
+}
+.custom-section-wakeed img {
+  transition: transform 0.3s; /* تأثير الانتقال على الصورة */
+}
+.custom-section-wakeed img:hover {
+  transform: scale(1.05); /* تكبير الصورة عند التمرير */
+}
+
+/* advantages-wakeed style */
+.advantages-wakeed  span {
+  color: #17608c;
+}
+.advantages-wakeed  .wakeed-p {
+  background-color: #d1efed;
+  display: inline;
+  padding: 2px 5px;
+  font-size: 22px;
+}
+
+.advantages-wakeed .advantage-wakeed-item {
+background-color: var(--surface-color);
+box-shadow: 0px 5px 90px 0px rgba(0, 0, 0, 0.1);
+padding: 50px 30px;
+transition: all ease-in-out 0.4s;
+height: 100%;
+border-radius: 10px;
+
+}
+
+
+.advantages-wakeed .advantage-wakeed-item .icon {
+color:#17608c ;
+margin-bottom: 10px;
+margin-left: 10px;
+font-weight: 700;
+font-size: 40px;
+transition: 0.3s;
+
+}
+
+.advantages-wakeed .advantage-wakeed-item .icon i {
+color: var(--accent-color);
+font-size: 36px;
+transition: 0.3s;
+}
+
+.advantages-wakeed .advantage-wakeed-item h4 {
+font-weight: 700;
+margin-bottom: 15px;
+font-size: 20px;
+}
+
+.advantages-wakeed .advantage-wakeed-item h4 a {
+color: var(--heading-color);
+transition: ease-in-out 0.3s;
+text-align: center;
+
+}
+
+.advantages-wakeed .advantage-wakeed-item p {
+line-height: 24px;
+font-size: 16px;
+margin-bottom: 0;
+}
+
+.advantages-wakeed .advantage-wakeed-item:hover {
+  background-color: #17608c;
+transform: translateY(-10px);
+}
+
+.advantages-wakeed .advantage-wakeed-item:hover h4 a,
+.advantages-wakeed .advantage-wakeed-item:hover p ,
+.advantages-wakeed .advantage-wakeed-item:hover i{
+color: #fff;
+}
+/* start video wakeed style */
+
+.video-wakeed {
+  position: relative;
+  width: 100%; /* جعل العرض 100% لتناسب عدة أحجام من الشاشات */
+  max-width: 600px; /* أقصى عرض للحفاظ على تصميم مناسب على الشاشات الكبيرة */
+  height: auto; /* ارتفاع تلقائي للحفاظ على نسبة العرض إلى الارتفاع */
+  cursor: pointer; /* تغيير شكل المؤشر عند المرور فوق الصورة */
+  margin: 0 auto; /* توسيط العنصر في الصفحة */
+}
+
+.video-wakeed .image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ملاءمة المحتوى داخل الإطار */
+}
+
+.video-wakeed .video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none; /* إخفاء الفيديو في البداية */
+  object-fit: cover; /* الحفاظ على نسبة العرض إلى الارتفاع */
+  overflow: hidden; /* إخفاء أي جزء من الفيديو يخرج عن الإطار */
+}
+
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3rem; /* تغيير الحجم ليتناسب مع الشاشات المختلفة */
+  color: white; /* لون الأيقونة */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.5); /* خلفية شبه شفافة */
+  border-radius: 50%; /* شكل دائري */
+  width: 60px; /* عرض الأيقونة */
+  height: 60px; /* ارتفاع الأيقونة */
+  cursor: pointer; /* تغيير شكل المؤشر عند المرور فوق الأيقونة */
+}
+
+/* للأجهزة الجوال */
+@media (max-width: 768px) {
+  .play-button {
+    font-size: 2rem; /* حجم أصغر لزر التشغيل على*/
+
+  }}
+
+
+    /* end video wakeed style */
+    /* start img wakeed style */
+
+    .container-custom-wakeed {
+        position: relative;
+        padding: 40px;
+        background-color: #007B9A; /* اللون المطلوب */
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        color: white;
+        overflow: hidden;
+        margin: 40px; /* لجعل القسم في منتصف الصفحة */
+    }
+  .container-custom-wakeed  .wave {
+        position: absolute;
+        top: -20%;
+        left: 0;
+        width: 100%;
+        height: 120%;
+        background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.1), rgba(0, 123, 155, 0.8));
+        clip-path: polygon(0% 100%, 50% 70%, 100% 100%, 100% 0%, 0% 0%);
+        z-index: 0;
+    }
+    .container-custom-wakeed .text {
+        margin: 10px 0;
+        font-size: 24px; /* زيادة حجم الخط */
+        line-height: 1.5;
+    }
+   .container-custom-wakeed .button {
+        background-color: white;
+        color: #333;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        font-size: 18px; /* حجم الخط للزر */
+    }
+   .container-custom-wakeed .button:hover {
+        background-color:rgb(51,167,181) ; /* تدرج اللون إلى الأخضر */
+        color: white;
+    }
+
+    /* end img wakeed style */
+    /* start pricie wakeed style */
+    .pricing-box {
+        /* background-color: #e7f1f9; */
+        padding: 20px;
+        margin-bottom: 1px;
+        display: flex;
+        flex: row;
+        justify-content: center;
+        gap: 1px;
+        
+
+    }
+    .title-pricie{
+      color: #dd3333 !important;
+      font-size: 22px !important;
+    }
+    .title-pricie-wakeed{
+      margin-left: 50px;
+      margin-right: -250px;
+    }
+    @media (max-width: 768px) {
+      .title-pricie-wakeed {
+        margin-left: 5px;
+        margin-right: 5px;
+        
+    
+
+  }}
+    hr{
+        margin-left:-25px;
+
+
+    }
+    .header-t {
+        background-color: #17608C !important;
+        padding: 15px;
+        margin-left:-50px;
+        margin-right:-15px;
+
+    }
+    .header-t h5 {
+        color: white !important;
+        justify-content: space-around;
+    }
+    .btn-pricing-wakeed{
+      background-color: #17608C !important;
+      /* background-color: #f4f6f7; */
+      color: white;
+      border-radius: 15px;
+
+
+    }
+    .btn-pricing-wakeed:hover{
+      background-color: rgb(51,167,181) !important;
+      color: white !important;
+    }
+    .plant-year{
+      color: #ccc;
+      font-size: 8;
+    }
+    #pricingToggle {
+      width: 80px;
+      height: 30px;
+      background-color: #17608C;
+      border-radius: 15px;
+      position: relative;
+      cursor: pointer;
+      margin: 0 10px;
+    }
+  
+    #toggleButton {
+      width: 30px;
+      height: 30px;
+      background-color: white; 
+      border-radius: 50%;
+      position: absolute;
+      top: 0;
+      right: 0;
+      transition: all 0.3s ease-in-out;
+    }
+  
+    #monthly,
+    #annual {
+      display: none;
+    }
+  
+    #annual.active,
+    #monthly.active {
+      display: block;
+    }
+
+
+
+    /* end pricie wakeed style */
+    /* start clients wakeed style */
+
+    .clients-wakeed {
+      padding: 20px 0;
+    }
+    
+    .clients-wakeed .client-logo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    
+    
+    
+    .clients-wakeed .client-logo img {
+      width: 70%; /* استخدام عرض ثابت بدلاً من max-width */
+      height: auto; /* للحفاظ على نسبة العرض إلى الارتفاع */
+      padding: 10px 20px; /* تعديل الحواف */
+    }
+   
+    
+    @media (max-width: 640px) {
+      .clients-wakeed .client-logo img {
+        padding: 20px;
+      }
+    }
+
+    /* end clients wakeed style */
+
+
+
+
+/* start fag page style */
+.header-tab-fag{
+  background-image: url('../img/About.png');
+  background-color: rgba(33, 31, 31, 0.49);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  margin-top: 150px;
+  padding-top: 75px;
+  padding-bottom: 75px;
+  border-bottom: 2px solid var(--accent-color);
+    position: sticky; /* يجعل العنصر ثابتًا عند التمرير */
+    top: 0; /* يحدد المسافة من الجزء العلوي من الحاوية */
+    z-index: 1000; /
+}
+.tab-title-fag{
+  color: var(--accent-color);
+  font-family: Arial;
+  font-weight: bold;
+  font-size: 35px;
+  text-align: center;
+}
+/* end fag page style  */
+
+
+/* start blog page style */
+.header-tab-blog{
+  background-image: url('../img/blog.jpg');
+  background-color: rgba(33, 31, 31, 0.49);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  margin-top: 150px;
+  padding-top: 75px;
+  padding-bottom: 75px;
+  border-bottom: 2px solid var(--accent-color);
+    position: sticky; /* يجعل العنصر ثابتًا عند التمرير */
+    top: 0; /* يحدد المسافة من الجزء العلوي من الحاوية */
+    z-index: 1000; /
+}
+.tab-title-blog{
+  color: var(--accent-color);
+  font-family: Arial;
+  font-weight: bold;
+  font-size: 35px;
+  text-align: center;
+}
+    .nav-tabs .nav-tabs-blogs {
+    display: flex;
+    justify-content: center; /* محاذاة التبويبات في المنتصف */
+    margin: 20px 0; /* مسافة أعلى وأسفل التبويبات */
+    flex-wrap: wrap; /* السماح بالتفاف العناصر عند ضيق الشاشة */
+    border: none; /* إزالة الإطار */
+}
+
+.nav-tabs-blogs .nav-item {
+    margin: 0 5px; /* تقليل المسافة بين العناصر */
+}
+
+.nav-tabs-blogs .nav-link {
+    padding: 10px 15px; /* تعديل الحشو */
+    text-align: center; /* محاذاة النص في المنتصف */
+    color: #555; /* لون النص الافتراضي */
+    text-decoration: none; /* إزالة خط تحت النص */
+    border: none; /* إزالة الإطار */
+    position: relative; /* إضافة هذه الخاصية لتفعيل ::after */
+    transition: color 0.2s; /* تأثيرات انتقال */
+    background-color: transparent; /* لون الخلفية للتبويب */
+}
+
+.nav-tabs-blogs .nav-link.active {
+    color: var(--accent-color); /* لون النص للتبويب النشط */
+    font-weight: bold; /* جعل النص عريض */
+}
+
+.nav-tabs-blogs .nav-link:hover {
+    color: black; /* لون النص عند التمرير */
+    font-weight: bold;
+}
+
+.nav-tabs-blogs .nav-link::after {
+    content: '';
+    display: block;
+    height: 2px;
+    background: transparent; /* لون الخط السفلي افتراضي */
+    position: absolute; /* استخدام خاصية absolute */
+    bottom: -5px; /* المسافة من الأسفل */
+    left: 50%; /* محاذاة الخط في المنتصف */
+    width: 0; /* عرض الخط */
+    transition: width 0.3s, left 0.3s; /* تأثيرات انتقال */
+}
+
+.nav-tabs-blogs .nav-link:hover::after {
+    width: 100%; /* عرض الخط السفلي عند الاقتراب */
+    background: black; /* لون الخط الأسود عند الاقتراب */
+    left: 0; /* محاذاة الخط بشكل صحيح */
+}
+
+.nav-tabs-blogs .nav-link.active::after {
+    width: 100%; /* عرض الخط السفلي للتبويب النشط */
+    background: var(--accent-color); /* لون الخط السفلي للتبويب النشط */
+    left: 0; /* محاذاة الخط بشكل صحيح */
+}
+
+/* end fag page style  */
+/* start business style  */
+.header-business{
+  background-image: url('../img/E-marketing.png');
+  background-color: rgba(33, 31, 31, 0.49);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  margin-top: 150px;
+  padding-top: 75px;
+  padding-bottom: 75px;
+  border-bottom: 2px solid var(--accent-color);
+    position: sticky; /* يجعل العنصر ثابتًا عند التمرير */
+    top: 0; /* يحدد المسافة من الجزء العلوي من الحاوية */
+    z-index: 1000; /
+}
+.tab-title-business{
+  color: var(--accent-color);
+  font-family: Arial;
+  font-weight: bold;
+  font-size: 35px;
+  text-align: center;
+}
+
+/*--------------------------------------------------------------
+# our-business page Section
+--------------------------------------------------------------*/
+
+.our-businesspage .our-businesspage-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.our-businesspage .our-businesspage-item .our-businesspage-info {
+  opacity: 0;
+  position: absolute;
+  right: 12px; /* مكان العنصر من الجهة اليمنى */
+  top: 50%; /* مكان العنصر من الأعلى */
+  transform: translateY(-50%); /* لتحريكه إلى المنتصف عمودياً */
+  z-index: 3;
+  transition: all ease-in-out 0.5s;
+  background: color-mix(in srgb, var(--background-color), transparent 10%);
+  padding: 15px;
+}
+
+.our-businesspage .our-businesspage-item .our-businesspage-info h4 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.our-businesspage .our-businesspage-item .our-businesspage-info p {
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.our-businesspage .our-businesspage-item .our-businesspage-info .preview-link,
+.our-businesspage .our-businesspage-item .our-businesspage-info .details-link {
+  position: absolute;
+  left: 50px; /* مكان الأيقونات */
+  font-size: 24px;
+  top: calc(50% - 14px);
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  transition: 0.3s;
+  line-height: 0;
+}
+
+.our-businesspage .our-businesspage-item .our-businesspage-info .preview-link:hover,
+.our-businesspage .our-businesspage-item .our-businesspage-info .details-link:hover {
+  color: var(--accent-color);
+}
+
+.our-businesspage .our-businesspage-item .our-businesspage-info .details-link {
+  left: 14px; /* تغيير إلى اليسار */
+  font-size: 28px;
+}
+
+.our-businesspage .our-businesspage-item:hover .our-businesspage-info {
+  opacity: 1;
+}
+
+
+
+/* end business style  */
+
+/* start contentus page style */
+.header-tab-contentus{
+  background-image: url('../img/contact.jpg');
+  background-color: rgba(33, 31, 31, 0.49);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  margin-top: 150px;
+  padding-top: 75px;
+  padding-bottom: 75px;
+  border-bottom: 2px solid var(--accent-color);
+    position: sticky; /* يجعل العنصر ثابتًا عند التمرير */
+    top: 0; /* يحدد المسافة من الجزء العلوي من الحاوية */
+    z-index: 1000; /
+}
+.tab-title-contentus{
+  color: var(--accent-color);
+  font-family: Arial;
+  font-weight: bold;
+  font-size: 35px;
+  text-align: center;
+}
+/* end fag page style  */
+
+/* start pricing page style */
+.header-tab-pricing{
+  background-image: url('../img/Pricing.png');
+  background-color: rgba(33, 31, 31, 0.49);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  margin-top: 150px;
+  padding-top: 75px;
+  padding-bottom: 75px;
+  border-bottom: 2px solid var(--accent-color);
+    position: sticky; /* يجعل العنصر ثابتًا عند التمرير */
+    top: 0; /* يحدد المسافة من الجزء العلوي من الحاوية */
+    z-index: 1000; /
+}
+.tab-title-pricing{
+  color: var(--accent-color);
+  font-family: Arial;
+  font-weight: bold;
+  font-size: 35px;
+  text-align: center;
+}
+/* end pricing page style  */
